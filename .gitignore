@@ -1,0 +1,43 @@
+# macOS and local tools
+.DS_Store
+._*
+.playwright-mcp/
+.codegraph/
+__pycache__/
+*.pyc
+*.log
+xcuserdata/
+
+# Native builds, signing checks and packaged applications
+/native/build/
+/native/build-*/
+/native/signing-verification-*/
+*.app/
+*.dSYM/
+*.dmg
+*.zip
+
+# Keep the prototype source and the standalone design draft
+/output/*
+!/output/archive/
+/output/archive/*
+!/output/archive/prototype-v0.1/
+!/output/design-review/
+/output/design-review/*
+!/output/design-review/interface-structure.html
+
+# Local credentials and signing material
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+*.cer
+*.provisionprofile
+*.mobileprovision
+*.keychain*
+identity.sha1
+export-password
+DevelopmentSigning/

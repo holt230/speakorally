@@ -1,0 +1,251 @@
+<div id="so-structure-review">
+  <div class="viz-carousel" aria-label="随言听写浮层方案" data-previous-label="上一方案" data-next-label="下一方案">
+    <section data-variant="紧凑状态条" aria-label="紧凑状态条">
+      <div class="so-product" data-design="compact" aria-label="随言紧凑浮层结构稿"></div>
+    </section>
+    <section data-variant="可展开转写" aria-label="可展开转写" hidden>
+      <div class="so-product" data-design="transcript" aria-label="随言转写浮层结构稿"></div>
+    </section>
+  </div>
+  <style>
+    #so-structure-review { font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif; color-scheme:light dark }
+    #so-structure-review [hidden] { display:none!important }
+    #so-structure-review .so-product {
+      --so-bg:light-dark(#e9e9e9,#171717);
+      --so-window:light-dark(#fafafa,#282828);
+      --so-content:light-dark(#ffffff,#222222);
+      --so-ink:light-dark(#242424,#ededed);
+      --so-secondary:light-dark(#626262,#b7b7b7);
+      --so-line:light-dark(#d5d5d5,#494949);
+      --so-subtle:light-dark(#eeeeee,#343434);
+      --so-action:light-dark(#272727,#eeeeee);
+      --so-on-action:light-dark(#ffffff,#242424);
+      --so-error:light-dark(#a32727,#ffb5ad);
+      --so-shadow:light-dark(#00000018,#00000045);
+      position:relative; min-height:530px; overflow:hidden; border:1px solid var(--so-line);
+      border-radius:12px; color:var(--so-ink); background:var(--so-bg); font-size:13px; line-height:1.6;
+    }
+    #so-structure-review .so-product * { box-sizing:border-box }
+    #so-structure-review .so-product button,
+    #so-structure-review .so-product input,
+    #so-structure-review .so-product select,
+    #so-structure-review .so-product textarea { font:inherit; color:inherit }
+    #so-structure-review .so-product strong { font-weight:500 }
+    #so-structure-review .so-product button { border:0; background:transparent; padding:7px 10px; border-radius:6px; font-weight:400 }
+    #so-structure-review .so-product button:hover { background:var(--so-subtle) }
+    #so-structure-review .so-product button:disabled { opacity:.45; cursor:default }
+    #so-structure-review .so-product p,
+    #so-structure-review .so-product h3 { margin:0 }
+    #so-structure-review .so-product h3 { font-size:17px; line-height:1.5; font-weight:500 }
+    #so-structure-review .so-product svg { width:17px; height:17px; flex-shrink:0; vertical-align:middle }
+    #so-structure-review .so-menubar { height:35px; padding:0 13px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--so-line); background:var(--so-window) }
+    #so-structure-review .so-menu-left { display:flex; gap:17px; align-items:center; color:var(--so-secondary); font-size:12px }
+    #so-structure-review .so-menu-left strong { font-weight:500; color:var(--so-ink) }
+    #so-structure-review .so-app-menu { display:flex; align-items:center; gap:6px; padding:3px 9px!important; font-size:12px!important }
+    #so-structure-review .so-doc { width:min(540px,76%); margin:48px auto 100px; background:var(--so-content); border:1px solid var(--so-line); border-radius:8px; min-height:268px; padding:27px 30px; box-shadow:0 5px 18px var(--so-shadow) }
+    #so-structure-review .so-doc-meta { font-size:11px; color:var(--so-secondary); margin-bottom:18px }
+    #so-structure-review .so-doc p { margin-top:14px; color:var(--so-secondary); line-height:1.9 }
+    #so-structure-review .so-inserted { white-space:pre-wrap; color:var(--so-ink)!important; background:var(--so-subtle); border-radius:4px; padding:9px 11px }
+    #so-structure-review .so-caret { display:inline-block; height:15px; border-left:1px solid var(--so-ink); vertical-align:middle; margin-left:3px }
+    #so-structure-review .so-popover { position:absolute; top:43px; right:12px; width:282px; max-width:calc(100% - 24px); background:var(--so-window); border:1px solid var(--so-line); border-radius:10px; box-shadow:0 12px 32px var(--so-shadow); z-index:4; overflow:hidden }
+    #so-structure-review .so-popover-head { display:flex; justify-content:space-between; gap:8px; padding:13px 14px; align-items:center }
+    #so-structure-review .so-label { font-size:11px; color:var(--so-secondary) }
+    #so-structure-review .so-ready { display:flex; align-items:center; gap:5px }
+    #so-structure-review .so-dot { width:5px; height:5px; background:var(--so-ink); border-radius:50%; flex-shrink:0 }
+    #so-structure-review .so-start { margin:0 12px 8px; width:calc(100% - 24px); display:flex; align-items:center; justify-content:center; gap:7px }
+    #so-structure-review .so-primary { background:var(--so-action)!important; color:var(--so-on-action)!important; border:1px solid var(--so-action)!important }
+    #so-structure-review .so-primary:hover { opacity:.88 }
+    #so-structure-review .so-shortcut { font-size:11px; color:var(--so-secondary); text-align:center; padding:0 12px 12px }
+    #so-structure-review .so-recent { border-top:1px solid var(--so-line); padding:12px 14px 14px }
+    #so-structure-review .so-recent p { margin-top:6px; overflow-wrap:anywhere }
+    #so-structure-review .so-recent .so-label { display:flex; justify-content:space-between; gap:9px }
+    #so-structure-review .so-popover-footer { border-top:1px solid var(--so-line); display:grid; grid-template-columns:1fr 1fr }
+    #so-structure-review .so-popover-footer button { border-radius:0; font-size:12px; display:flex; gap:7px; align-items:center; justify-content:center; padding:9px }
+    #so-structure-review .so-popover-footer button+button { border-left:1px solid var(--so-line) }
+    #so-structure-review .so-capture { position:absolute; bottom:27px; left:50%; transform:translateX(-50%); z-index:3; max-width:calc(100% - 28px); background:var(--so-window); border:1px solid var(--so-line); border-radius:14px; box-shadow:0 6px 20px var(--so-shadow); padding:7px; width:max-content }
+    #so-structure-review .so-capture-row { display:flex; align-items:center; gap:10px; min-height:32px }
+    #so-structure-review .so-capture-text { display:flex; align-items:center; gap:8px; white-space:nowrap }
+    #so-structure-review .so-capture[data-phase="listening"] .so-dot { background:var(--so-error) }
+    #so-structure-review .so-time { font-size:11px; font-variant-numeric:tabular-nums; color:var(--so-secondary) }
+    #so-structure-review .so-icon-button { min-width:30px; min-height:30px; display:grid; place-items:center; padding:5px!important }
+    #so-structure-review .so-capture-action { min-height:31px; font-size:12px!important; background:var(--so-subtle)!important; display:flex; align-items:center; gap:5px }
+    #so-structure-review .so-live { display:block; max-width:330px; padding:9px 8px 6px; border-top:1px solid var(--so-line); margin-top:6px!important; color:var(--so-secondary); overflow-wrap:anywhere }
+    #so-structure-review .so-expand { font-size:11px!important; color:var(--so-secondary)!important }
+    #so-structure-review .so-error-body { padding:4px 9px 7px; max-width:310px }
+    #so-structure-review .so-error-body p { margin-top:4px; font-size:12px; color:var(--so-secondary) }
+    #so-structure-review .so-recovery-actions { display:flex; justify-content:flex-end; gap:7px; margin-top:12px }
+    #so-structure-review .so-recovery-actions button { font-size:12px }
+    #so-structure-review .so-manager { position:absolute; inset:57px 28px 28px; z-index:5; background:var(--so-window); border:1px solid var(--so-line); border-radius:9px; box-shadow:0 10px 30px var(--so-shadow); overflow:hidden; display:flex; flex-direction:column }
+    #so-structure-review .so-manager-head { min-height:42px; display:flex; justify-content:space-between; align-items:center; padding:5px 11px 5px 18px; border-bottom:1px solid var(--so-line); font-weight:500 }
+    #so-structure-review .so-manager-body { display:grid; grid-template-columns:112px minmax(0,1fr); min-height:0; flex:1 }
+    #so-structure-review .so-manager-nav { padding:13px 9px; display:flex; flex-direction:column; gap:4px; border-right:1px solid var(--so-line); background:var(--so-subtle) }
+    #so-structure-review .so-manager-nav button { text-align:left; display:flex; gap:7px; align-items:center; white-space:nowrap; font-size:12px }
+    #so-structure-review .so-manager-nav button[aria-pressed="true"] { background:var(--so-window); font-weight:500 }
+    #so-structure-review .so-manager-main { padding:23px 24px; overflow-wrap:anywhere; min-width:0 }
+    #so-structure-review .so-manager-title { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px }
+    #so-structure-review .so-manager-title button { font-size:12px }
+    #so-structure-review .so-history-entry { border-top:1px solid var(--so-line); padding-top:15px }
+    #so-structure-review .so-history-entry p { margin:8px 0; white-space:pre-wrap }
+    #so-structure-review .so-empty { padding-top:35px; color:var(--so-secondary) }
+    #so-structure-review .so-setting { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:13px 0; border-bottom:1px solid var(--so-line); font-size:12px }
+    #so-structure-review .so-setting label { white-space:nowrap }
+    #so-structure-review .so-setting select,
+    #so-structure-review .so-setting input { min-width:0; max-width:160px; background:var(--so-content); border:1px solid var(--so-line); border-radius:5px; padding:5px 7px; font-size:12px }
+    #so-structure-review .so-term { display:grid; grid-template-columns:1fr 1fr; gap:10px; border-top:1px solid var(--so-line); padding:12px 0; font-size:12px }
+    #so-structure-review .so-term span:last-child { color:var(--so-secondary) }
+    #so-structure-review .so-result-sheet { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); z-index:7; width:min(390px,calc(100% - 30px)); border:1px solid var(--so-line); background:var(--so-window); border-radius:10px; box-shadow:0 15px 45px var(--so-shadow); padding:18px }
+    #so-structure-review .so-result-sheet textarea { width:100%; margin:14px 0 9px; min-height:115px; resize:vertical; padding:10px; border:1px solid var(--so-line); border-radius:6px; background:var(--so-content); font-size:13px }
+    #so-structure-review .so-result-actions { display:flex; justify-content:flex-end; gap:7px; margin-top:12px }
+    @media(max-width:600px) {
+      #so-structure-review .so-product { min-height:530px }
+      #so-structure-review .so-doc { width:calc(100% - 32px); padding:23px 22px; margin-top:31px }
+      #so-structure-review .so-menu-left { gap:11px }
+      #so-structure-review .so-menu-left span:nth-child(n+3) { display:none }
+      #so-structure-review .so-manager { inset:49px 10px 15px }
+      #so-structure-review .so-manager-body { display:flex; flex-direction:column }
+      #so-structure-review .so-manager-nav { flex-direction:row; border-right:0; border-bottom:1px solid var(--so-line); padding:8px; gap:5px }
+      #so-structure-review .so-manager-nav button { flex:1; justify-content:center }
+      #so-structure-review .so-manager-main { padding:19px 18px }
+      #so-structure-review .so-capture-row { gap:8px }
+      #so-structure-review .so-capture-text { gap:6px }
+      #so-structure-review .so-capture-action { padding:6px 8px!important }
+      #so-structure-review .so-live { max-width:270px }
+    }
+    @media(pointer:coarse) {
+      #so-structure-review .so-product button { min-height:40px }
+      #so-structure-review .so-capture { padding:6px }
+      #so-structure-review .so-capture-row { gap:6px }
+      #so-structure-review .so-icon-button { min-width:40px }
+      #so-structure-review .so-product select { font-size:16px }
+    }
+  </style>
+  <script>
+    (() => {
+      const root = document.getElementById('so-structure-review');
+      const speech = '我们周四上午十点开会，先确认需求，再讨论排期。';
+      const raw = '嗯，我们周五，不，周四上午十点开会，先确认一下需求，然后讨论排期。';
+      const icon = name => '<i data-lucide="' + name + '" aria-hidden="true"></i>';
+      const stored = window.openai && window.openai.widgetState;
+      const storedViews = stored && (stored.privateContent || stored).views || {};
+      const controllers = [];
+      function icons() { if (globalThis.lucide) lucide.createIcons({attrs:{width:17,height:17}}); }
+      function save() {
+        if (!window.openai || !window.openai.setWidgetState) return;
+        const views = {};
+        controllers.forEach(c => { views[c.design] = {phase:c.state.phase,menu:c.state.menu,view:c.state.view,expanded:c.state.expanded,inserted:c.state.inserted}; });
+        window.openai.setWidgetState({modelContent:{designReview:'菜单面板、听写浮层、管理窗口',views},privateContent:{views}}).catch(() => {});
+      }
+      root.querySelectorAll('.so-product').forEach(product => {
+        const design = product.dataset.design;
+        const state = {phase:'listening',menu:false,view:null,expanded:design==='transcript',inserted:false,...storedViews[design]};
+        const allowedPhases = ['idle','listening','processing','done','network','focus'];
+        if (!allowedPhases.includes(state.phase)) state.phase='listening';
+        if (!['history','dictionary','settings',null].includes(state.view)) state.view=null;
+        let job = null;
+        const controller = {design,state};
+        controllers.push(controller);
+        product.innerHTML =
+          '<div class="so-menubar"><div class="so-menu-left"><strong>备忘录</strong><span>文件</span><span>编辑</span><span>格式</span></div><button class="so-app-menu cursor-interaction" data-action="menu" aria-label="打开随言菜单" aria-expanded="false">' + icon('audio-lines') + '随言</button></div>' +
+          '<article class="so-doc"><div class="so-doc-meta">备忘录 · 示例内容</div><h3>本周安排</h3><p>完成需求确认，和设计同事过一遍原型。</p><p class="so-inserted" hidden></p><span class="so-caret" aria-hidden="true"></span></article>' +
+          '<section class="so-popover" aria-label="随言菜单" hidden><div class="so-popover-head"><span>随言</span><span class="so-label so-ready"><span class="so-dot"></span><span data-menu-status>正在聆听</span></span></div><button class="so-start so-primary cursor-interaction" data-action="start">' + icon('mic') + '<span>开始听写</span></button><div class="so-shortcut">按住 ⌥ Space 说话 · 暂定快捷键</div><div class="so-recent"><div class="so-label"><span>最近一次</span><span>示例</span></div><p data-recent>完成听写后在这里找回文字。</p></div><div class="so-popover-footer"><button class="cursor-interaction" data-action="history">' + icon('history') + '历史记录</button><button class="cursor-interaction" data-action="settings">' + icon('sliders-horizontal') + '设置</button></div></section>' +
+          '<section class="so-capture" aria-label="听写状态" aria-live="polite"></section>' +
+          '<section class="so-manager" aria-label="随言管理窗口" hidden><div class="so-manager-head"><span>随言</span><button class="so-icon-button cursor-interaction" data-action="close-manager" aria-label="关闭管理窗口">' + icon('x') + '</button></div><div class="so-manager-body"><nav class="so-manager-nav" aria-label="管理导航"><button class="cursor-interaction" data-action="history">' + icon('history') + '历史</button><button class="cursor-interaction" data-action="dictionary">' + icon('book-open') + '词典</button><button class="cursor-interaction" data-action="settings">' + icon('sliders-horizontal') + '设置</button></nav><div class="so-manager-main"></div></div></section>' +
+          '<section class="so-result-sheet" role="dialog" aria-label="查看保留文字" hidden><h3>文字已保留</h3><textarea readonly aria-label="保留的文字"></textarea><p class="so-label">选中后可用系统复制操作。</p><div class="so-result-actions"><button class="cursor-interaction" data-action="close-result">关闭</button><button class="so-primary cursor-interaction" data-action="select-text">选中全文</button></div></section>';
+        const capture = product.querySelector('.so-capture');
+        const popover = product.querySelector('.so-popover');
+        const manager = product.querySelector('.so-manager');
+        const inserted = product.querySelector('.so-inserted');
+        function renderManager() {
+          manager.hidden = !state.view;
+          if (!state.view) return;
+          product.querySelectorAll('.so-manager-nav button').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.action===state.view)));
+          const area=product.querySelector('.so-manager-main');
+          if (state.view==='history') {
+            area.innerHTML='<div class="so-manager-title"><h3>历史记录</h3><span class="so-label">本机保存</span></div>' +
+              (state.inserted ? '<div class="so-history-entry"><span class="so-label">刚刚 · 示例听写</span><p>' + speech + '</p><button class="cursor-interaction" data-action="show-result">查看原话</button></div>' : '<p class="so-empty">还没有记录。完成一次听写后会显示在这里。</p>');
+          } else if (state.view==='dictionary') {
+            area.innerHTML='<div class="so-manager-title"><h3>个人词典</h3><span class="so-label">词条示例</span></div><div class="so-term so-label"><span>标准写法</span><span>容易听错的说法</span></div><div class="so-term"><span>TypeScript</span><span>type script</span></div><div class="so-term"><span>API</span><span>a p i</span></div>';
+          } else {
+            area.innerHTML='<div class="so-manager-title"><h3>偏好设置</h3></div><div class="so-setting"><span>听写快捷键</span><span>⌥ Space</span></div><div class="so-setting"><span>快捷键操作</span><span>按住说话，松开结束</span></div><div class="so-setting"><span>结束后</span><span>填入原位置</span></div><div class="so-setting"><span>文字风格</span><span>自然整理</span></div><div class="so-setting"><span>模型服务</span><span class="so-label">原生版待接入</span></div><div class="so-setting"><label>保存文字历史</label><input type="checkbox" aria-label="保存文字历史" checked disabled></div>';
+          }
+        }
+        function render() {
+          inserted.hidden=!state.inserted;
+          inserted.textContent=speech;
+          popover.hidden=!state.menu;
+          product.querySelector('.so-app-menu').setAttribute('aria-expanded',String(state.menu));
+          product.querySelector('[data-recent]').textContent=state.inserted?speech:'完成听写后在这里找回文字。';
+          product.querySelector('[data-menu-status]').textContent=state.phase==='listening'?'正在聆听':state.phase==='processing'?'正在整理':'可开始';
+          product.querySelector('.so-start span').textContent=state.phase==='listening'?'结束听写':'开始听写';
+          product.querySelector('.so-start').disabled=state.phase==='processing';
+          product.querySelectorAll('.so-popover-footer button').forEach(button=>{button.disabled=state.phase==='listening'||state.phase==='processing';});
+          capture.hidden=state.phase==='idle'||!!state.view;
+          capture.dataset.phase=state.phase;
+          if(state.phase==='listening') {
+            capture.innerHTML='<div class="so-capture-row"><button class="so-icon-button cursor-interaction" data-action="cancel" aria-label="取消听写">'+icon('x')+'</button><span class="so-capture-text"><span class="so-dot"></span>正在聆听</span><span class="so-time">00:08</span><button class="so-capture-action cursor-interaction" data-action="stop">'+icon('square')+'结束</button></div>' +
+              (design==='transcript'?'<button class="so-expand cursor-interaction" data-action="expand" aria-expanded="'+state.expanded+'">'+(state.expanded?'收起转写':'查看转写')+'</button>'+(state.expanded?'<p class="so-live">'+raw+'</p>':''):'');
+          } else if(state.phase==='processing') {
+            capture.innerHTML='<div class="so-capture-row"><button class="so-icon-button cursor-interaction" data-action="cancel" aria-label="取消处理">'+icon('x')+'</button><span class="so-capture-text">'+icon('ellipsis')+'正在整理</span></div>';
+          } else if(state.phase==='done') {
+            capture.innerHTML='<div class="so-capture-row"><span class="so-capture-text">'+icon('check')+'已填入原位置</span></div>';
+          } else if(state.phase==='network') {
+            capture.innerHTML='<div class="so-error-body"><strong>整理暂时不可用</strong><p>原始转写已保留。</p><div class="so-recovery-actions"><button class="cursor-interaction" data-action="use-raw">查看原话</button><button class="so-primary cursor-interaction" data-action="retry">重试整理</button></div></div>';
+          } else if(state.phase==='focus') {
+            capture.innerHTML='<div class="so-error-body"><strong>输入位置已变化</strong><p>文字已保留，尚未写入。</p><div class="so-recovery-actions"><button class="cursor-interaction" data-action="cancel">关闭</button><button class="so-primary cursor-interaction" data-action="show-result">查看文字</button></div></div>';
+          }
+          renderManager();
+          icons();
+        }
+        function cancelJob() { if(job)clearTimeout(job);job=null; }
+        function stop() {
+          cancelJob();
+          state.phase='processing';state.menu=false;render();save();
+          job=setTimeout(()=>{
+            state.phase='done';state.inserted=true;render();save();
+            job=setTimeout(()=>{state.phase='idle';render();save();},1300);
+          },750);
+        }
+        product.addEventListener('click',event=>{
+          const button=event.target.closest('[data-action]');
+          if(!button||!product.contains(button))return;
+          const action=button.dataset.action;
+          if(action==='menu')state.menu=!state.menu;
+          else if(action==='cancel'){cancelJob();state.phase='idle';state.menu=false;}
+          else if(action==='start'){if(state.phase==='listening'){stop();return;}cancelJob();state.phase='listening';state.view=null;state.menu=false;}
+          else if(action==='stop'||action==='retry'){stop();return;}
+          else if(action==='expand')state.expanded=!state.expanded;
+          else if(['history','dictionary','settings'].includes(action)){cancelJob();state.phase='idle';state.view=action;state.menu=false;}
+          else if(action==='close-manager')state.view=null;
+          else if(action==='show-result'||action==='use-raw'){
+            const field=product.querySelector('.so-result-sheet textarea');
+            field.value=action==='use-raw'||state.view==='history'?raw:speech;
+            product.querySelector('.so-result-sheet').hidden=false;
+          } else if(action==='close-result')product.querySelector('.so-result-sheet').hidden=true;
+          else if(action==='select-text'){const field=product.querySelector('.so-result-sheet textarea');field.focus();field.select();}
+          render();save();
+        });
+        product.addEventListener('keydown',event=>{
+          if(event.key==='Escape'){
+            cancelJob();state.menu=false;
+            if(!product.querySelector('.so-result-sheet').hidden)product.querySelector('.so-result-sheet').hidden=true;
+            else if(state.view)state.view=null;
+            else state.phase='idle';
+            render();save();
+          }
+        });
+        controller.render=render;
+        render();
+        if(globalThis.Tweak){
+          const tweak=new Tweak({container:product,onChange:()=>{cancelJob();state.menu=false;state.view=null;if(state.phase==='done')state.inserted=true;render();save();}});
+          tweak.addSelect(state,'phase',{label:'预览状态',options:[{label:'正在聆听',value:'listening'},{label:'正在整理',value:'processing'},{label:'已填入',value:'done'},{label:'整理失败',value:'network'},{label:'输入位置变化',value:'focus'},{label:'空闲',value:'idle'}]});
+        }
+      });
+      window.addEventListener('openai:set_globals',event=>{
+        const next=event.detail&&event.detail.globals&&event.detail.globals.widgetState;
+        const views=next&&(next.privateContent||next).views;
+        if(!views)return;
+        controllers.forEach(c=>{const value=views[c.design];if(value){Object.assign(c.state,value);c.render();}});
+      });
+    })();
+  </script>
+</div>

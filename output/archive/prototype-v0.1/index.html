@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="SpeakOrally 随言 — macOS 语音输入工具的可点击设计原型。">
+  <title>SpeakOrally · 随言</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23253d2c'/%3E%3Cpath d='M19 27v10m9-20v30m9-25v20m9-15v10' stroke='%23e0eabf' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+<svg class="icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M4 10v4m4-9v14m4-16v18m4-14v10m4-7v4"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V10Z"/><path d="M9 21v-8h6v8"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.6 7.4M3 4v7h7m2-4v5l3 2"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 3h15v18H6a2 2 0 0 1-2-2V3Zm0 14h15M8 7h7m-7 4h5"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 6h7m4 0h5M4 18h7m4 0h5M4 12h2m4 0h10"/><circle cx="13" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="13" cy="18" r="2"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2m-7 9v3m-4 0h8"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V3H3v12h5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z"/><path d="m8 12 3 3 5-6"/></symbol>
+  <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 12h.01M10 12h.01M14 12h.01M18 12h.01M7 16h10"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="m15 4 5 5M4 20l5-1L21 7l-5-5L4 14v6Z"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a5 5 0 1 1 .5-10 7 7 0 0 1 13 3A4 4 0 0 1 19 19H8"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.01"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="m12 3 10 18H2L12 3Zm0 6v5m0 3v.01"/></symbol>
+</defs></svg>
+<a class="skip-link" href="#main">跳到主要内容</a>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="#home" aria-label="SpeakOrally 首页"><span class="brand-mark"><svg class="icon"><use href="#i-wave"/></svg></span><span>SpeakOrally<small>随言 · 让表达自然发生</small></span></a>
+    <div class="nav-label">你的工作区</div>
+    <nav aria-label="主导航">
+      <a class="nav-item" href="#home" data-page="home"><svg class="icon"><use href="#i-home"/></svg><span>开始</span></a>
+      <a class="nav-item" href="#history" data-page="history"><svg class="icon"><use href="#i-history"/></svg><span>历史记录</span><span class="nav-count" id="historyCount">0</span></a>
+      <a class="nav-item" href="#dictionary" data-page="dictionary"><svg class="icon"><use href="#i-book"/></svg><span>个人词典</span></a>
+      <a class="nav-item" href="#settings" data-page="settings"><svg class="icon"><use href="#i-settings"/></svg><span>偏好设置</span></a>
+    </nav>
+    <div class="sidebar-note"><div class="note-glyph">Aa<span>↗</span></div><p>用自己的声音，<br>写自己的话。</p><button class="text-button" data-guide>认识随言 <svg class="icon"><use href="#i-arrow"/></svg></button></div>
+    <div class="workspace"><span class="workspace-avatar">S</span><div>本机工作区<small>无需登录 · 设计预览</small></div><span class="status-dot"></span></div>
+  </aside>
+  <div class="workspace-body">
+    <header class="topbar"><div class="breadcrumb">工作区 <span>/</span> <strong id="pageName">开始</strong></div><div class="topbar-actions"><span class="prototype-tag">交互原型</span><button class="text-button" id="aboutButton"><svg class="icon"><use href="#i-info"/></svg>关于原型</button></div></header>
+    <main id="main" tabindex="-1">
+      <section class="page" id="page-home" aria-labelledby="homeTitle">
+        <div class="hero">
+          <div class="hero-copy"><div class="eyebrow"><span class="tiny-wave">ııı</span> LESS TYPING. MORE YOU.</div><h1 id="homeTitle">说出来，<br><span>就写好了。</span></h1><p>不必斟酌每一个字。自然地说，<br class="desktop-break">让随口的想法，成为清楚的表达。</p><div class="hero-actions"><button class="button primary" id="startButton"><svg class="icon"><use href="#i-mic"/></svg><span>开始体验</span><svg class="icon"><use href="#i-arrow"/></svg></button><span class="shortcut"><kbd>⌥</kbd><kbd>Space</kbd></span></div><p class="demo-caption">使用示例演示，不会启用麦克风</p></div>
+          <div class="voice-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="art-label">A LITTLE LESS KEYBOARD</div><div class="speech-card speech-before"><span>你随口说</span><p>嗯…明天两点，<s>两点</s>，<br>不，三点见吧。</p><div class="mini-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="art-mic"><svg class="icon"><use href="#i-wave"/></svg></div><div class="speech-card speech-after"><span><svg class="icon"><use href="#i-check"/></svg>刚刚好的表达</span><p>明天三点见吧。</p><div class="art-caret"></div></div><div class="art-footnote">你的想法，原意保留。</div></div>
+        </div>
+        <div class="section-heading"><div><span class="section-number">01 / PLAYGROUND</span><h2>感受一下，表达的变化</h2></div><label class="style-control">文字风格<select id="homeStyle" aria-label="示例文字风格"><option value="natural">自然整理</option><option value="verbatim">保留原话</option><option value="concise">简洁表达</option></select></label></div>
+        <div class="playground">
+          <div class="scenario-tabs" role="tablist" aria-label="体验场景"><button role="tab" id="tab-chat" aria-controls="examplePanel" aria-selected="true" data-scenario="chat">日常沟通</button><button role="tab" id="tab-work" aria-controls="examplePanel" aria-selected="false" data-scenario="work" tabindex="-1">工作安排</button><button role="tab" id="tab-code" aria-controls="examplePanel" aria-selected="false" data-scenario="code" tabindex="-1">开发协作</button><span class="example-label">预置示例</span></div>
+          <div id="examplePanel" role="tabpanel" aria-labelledby="tab-chat"><div class="comparison"><div class="original-pane"><div class="pane-label"><svg class="icon"><use href="#i-wave"/></svg>你说的<span id="scenarioDuration">约 9 秒</span></div><p id="rawText" class="transcript"></p><div class="pane-footnote" id="exampleHint">停顿、口头禅，都没关系。</div></div><div class="result-pane"><div class="pane-label"><span class="small-spark">↗</span>整理之后<button class="icon-button" id="copyResult" aria-label="复制整理结果" disabled><svg class="icon"><use href="#i-copy"/></svg></button></div><div id="resultText" class="transcript result-text"><span class="result-placeholder">把想法说出来，<br>剩下的交给随言。</span></div><div class="result-footer"><span id="resultStatus" class="pane-footnote">点击「开始体验」，走完一次流程</span><button class="text-button insert-button" id="insertButton" disabled>填入下方输入框<svg class="icon"><use href="#i-arrow"/></svg></button></div></div></div></div>
+          <div class="target-area"><div class="target-label"><label for="targetInput"><span class="target-dot"></span>目标输入框</label><span>页面内演示 · 文字由你确认发送</span></div><textarea id="targetInput" rows="2" placeholder="整理好的文字会填到这里，你也可以继续编辑。"></textarea></div>
+        </div>
+        <div class="bottom-notes"><button class="info-tile" data-guide aria-label="查看快捷键使用指南"><span class="tile-icon"><svg class="icon"><use href="#i-keyboard"/></svg></span><div><strong>一个快捷键，就开始</strong><p>看一遍日常使用方式</p></div><svg class="icon tile-arrow"><use href="#i-arrow"/></svg></button><button class="info-tile" id="modelShortcut" aria-label="了解模型费用与数据去向"><span class="tile-icon"><svg class="icon"><use href="#i-shield"/></svg></span><div><strong>你的工具，你来选择</strong><p>了解模型、费用与数据去向</p></div><svg class="icon tile-arrow"><use href="#i-arrow"/></svg></button></div>
+      </section>
+      <section class="page" id="page-history" aria-labelledby="historyTitle" hidden>
+        <div class="page-heading"><div><span class="section-number">02 / YOUR WORDS</span><h1 id="historyTitle">说过的，都在这里。</h1><p>找回一句话，接着完成一个想法。</p></div><button class="button secondary" id="clearHistory"><svg class="icon"><use href="#i-trash"/></svg>清空记录</button></div>
+        <div class="toolbar"><label class="search-field"><svg class="icon"><use href="#i-search"/></svg><input id="historySearch" type="search" placeholder="搜索原话或整理结果" aria-label="搜索历史记录"></label><span id="historyTotal" class="muted"></span></div><p id="historyPrivacyNote" class="inline-note"></p><div id="historyList"></div>
+      </section>
+      <section class="page" id="page-dictionary" aria-labelledby="dictionaryTitle" hidden>
+        <div class="page-heading"><div><span class="section-number">03 / YOUR VOCABULARY</span><h1 id="dictionaryTitle">好好记住，你的用词。</h1><p>人名、产品名、专业术语。每一次，都写对。</p></div><button class="button primary" id="addTerm"><svg class="icon"><use href="#i-plus"/></svg>添加词条</button></div>
+        <div class="dictionary-intro"><span class="tile-icon"><svg class="icon"><use href="#i-book"/></svg></span><p>告诉随言一个词的标准写法，再补上容易听错的说法。<br><span>下面预置了可编辑的示例词条；替换效果可在「开发协作」场景体验。</span></p></div>
+        <div class="toolbar"><label class="search-field"><svg class="icon"><use href="#i-search"/></svg><input id="dictionarySearch" type="search" placeholder="搜索词条或容易听错的说法" aria-label="搜索个人词典"></label><span id="dictionaryTotal" class="muted"></span></div>
+        <div class="dictionary-table"><div class="dictionary-header"><span>标准写法</span><span>容易听错的说法</span><span>管理</span></div><div id="dictionaryList"></div></div>
+      </section>
+      <section class="page" id="page-settings" aria-labelledby="settingsTitle" hidden>
+        <div class="page-heading"><div><span class="section-number">04 / MAKE IT YOURS</span><h1 id="settingsTitle">按你的习惯来。</h1><p>更顺手，也更安心。</p></div><span class="saved-indicator"><svg class="icon"><use href="#i-check"/></svg>偏好自动保存在本机</span></div>
+        <div class="settings-grid"><div>
+          <section class="settings-card"><h2>输入与表达</h2><div class="setting-row"><div><strong>唤起快捷键</strong><p>原型在页面聚焦时响应；正式版可自定义。</p></div><span class="shortcut"><kbd>⌥</kbd><kbd>Space</kbd></span></div><div class="setting-row"><div><label for="recordingMode">录音方式</label><p>按住模式用于快捷键；演示按钮始终点按。</p></div><select id="recordingMode"><option value="toggle">点按开始 / 结束</option><option value="hold">按住说话</option></select></div><div class="setting-row"><div><label for="settingsStyle">默认文字风格</label><p>保留原意，选择舒服的表达方式。</p></div><select id="settingsStyle"><option value="natural">自然整理</option><option value="verbatim">保留原话</option><option value="concise">简洁表达</option></select></div></section>
+          <section class="settings-card"><h2>本地记录</h2><div class="setting-row"><div><strong id="saveHistoryLabel">保存演示历史</strong><p>关闭后不再新增；已有记录需要单独清空。</p></div><button class="switch" id="saveHistory" role="switch" aria-checked="true" aria-labelledby="saveHistoryLabel"><span></span></button></div><div class="setting-row"><div><strong>音频保存</strong><p>正式版默认不保留音频；本原型没有录音。</p></div><span class="subtle-badge">不保存</span></div></section>
+          <section class="settings-card"><h2>外观</h2><div class="setting-row"><div><label for="themeSelect">界面主题</label><p>用你喜欢的明暗，留出表达的空间。</p></div><select id="themeSelect"><option value="system">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option></select></div></section>
+        </div><aside class="model-card"><span class="tile-icon"><svg class="icon"><use href="#i-cloud"/></svg></span><span class="section-number">MODEL CONNECTION</span><h2>模型，由你选择。</h2><p>计划支持自带服务密钥，识别和文字整理分别配置。没有固定订阅，按实际调用付费。</p><div class="model-status"><div><span>语音识别</span><span class="subtle-badge">未接入</span></div><div><span>文字整理</span><span class="subtle-badge">未接入</span></div><div><span>本地离线模式</span><span class="muted">后续规划</span></div></div><button class="button secondary full-width" id="modelDetails">查看接入方案<svg class="icon"><use href="#i-arrow"/></svg></button><p class="model-footnote">云模式会向所选服务发送音频或文本。<br>原型不连接模型，也不收集密钥。</p></aside></div>
+      </section>
+      <footer class="page-footer"><span><svg class="icon"><use href="#i-wave"/></svg>SpeakOrally / 随言</span><span>给想法一点自由。</span></footer>
+    </main>
+  </div>
+</div>
+<div class="capture-bar" id="captureBar" hidden role="region" aria-label="语音演示控制"><button class="capture-cancel" id="cancelCapture" aria-label="取消当前演示"><svg class="icon"><use href="#i-x"/></svg></button><span class="capture-dot"></span><div class="capture-copy"><strong id="captureTitle">正在聆听</strong><small id="captureSubtitle">示例演示 · 不访问麦克风</small></div><div class="capture-wave" id="captureWave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="capture-time" id="captureTime">00:00</span><button class="capture-action" id="captureAction"><svg class="icon"><use href="#i-stop"/></svg><span>结束并整理</span></button></div>
+<div id="toast" class="toast" role="status" hidden></div>
+<div id="announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+<dialog id="guideDialog" class="dialog"><div class="dialog-header"><span class="section-number">A SMALL GUIDE</span><button class="icon-button" data-close aria-label="关闭使用指南"><svg class="icon"><use href="#i-x"/></svg></button></div><h2>从想到，到写下。<br>只要三步。</h2><div class="guide-step"><span>01</span><div><h3>光标放好，想法准备好</h3><p>在聊天、文档或编辑器中，选中你想输入的位置。</p></div></div><div class="guide-step"><span>02</span><div><h3>按下 ⌥ Space，自然地说</h3><p>停顿和口头纠正都没关系，录音浮层会显示当前状态。</p></div></div><div class="guide-step"><span>03</span><div><h3>再按一次，文字就位</h3><p>整理后填入原位置。你检查、你发送；位置变化时保留文字供复制。</p></div></div><div class="callout"><svg class="icon"><use href="#i-info"/></svg><p>以上是正式版的使用设计，需要麦克风与辅助功能权限。当前原型仅演示页面内流程，不申请这些权限。</p></div><button class="button primary full-width" id="guideTry">试一次示例<svg class="icon"><use href="#i-arrow"/></svg></button></dialog>
+<dialog id="aboutDialog" class="dialog"><div class="dialog-header"><span class="section-number">DESIGN PREVIEW / 0.1</span><button class="icon-button" data-close aria-label="关闭原型说明"><svg class="icon"><use href="#i-x"/></svg></button></div><h2>先体验，再实现。</h2><p>这是 SpeakOrally 的可点击设计原型。三段示例的转写与整理结果是预设内容；浮层、复制、页面内填入、词典和本地历史可操作。</p><div class="callout"><svg class="icon"><use href="#i-shield"/></svg><p>没有访问麦克风、连接模型或控制其他应用。文字和偏好仅保存在当前浏览器，本地存储受浏览器设置影响。</p></div><label for="demoCondition" class="field-label">下一次演示情境</label><select id="demoCondition" class="full-width"><option value="normal">正常完成</option><option value="network">整理时网络中断</option><option value="focus">填入前目标位置变化</option></select><p class="field-hint">用于评审失败后的恢复体验，每次仅应用到新开始的演示。</p><button class="button primary full-width" id="aboutTry">体验所选情境<svg class="icon"><use href="#i-arrow"/></svg></button></dialog>
+<dialog id="modelDialog" class="dialog"><div class="dialog-header"><span class="section-number">YOUR MODEL, YOUR CHOICE</span><button class="icon-button" data-close aria-label="关闭模型方案"><svg class="icon"><use href="#i-x"/></svg></button></div><h2>长期使用，费用可控。</h2><div class="guide-step"><span>01</span><div><h3>语音识别服务</h3><p>把音频转成文字。优先评测中文、中英混说和术语表现，通常按音频时长计费。</p></div></div><div class="guide-step"><span>02</span><div><h3>文字整理服务</h3><p>按你选择的风格整理转写。与识别服务分开配置，通常按输入与输出量计费。</p></div></div><div class="guide-step"><span>03</span><div><h3>可选本地模式</h3><p>后续按机器性能评估。需要语音和文字处理全部在设备上完成，才能称为完全离线。</p></div></div><div class="callout"><svg class="icon"><use href="#i-info"/></svg><p>正式版计划将密钥保存在 macOS 钥匙串。云模式的数据去向与保留策略取决于所选服务，本原型不收集任何密钥。</p></div><button class="button secondary full-width" data-close>了解了</button></dialog>
+<dialog id="termDialog" class="dialog"><div class="dialog-header"><span class="section-number">PERSONAL DICTIONARY</span><button class="icon-button" data-close aria-label="关闭词条编辑"><svg class="icon"><use href="#i-x"/></svg></button></div><h2 id="termDialogTitle">记住一个新词。</h2><form id="termForm"><label class="field-label" for="termCanonical">标准写法</label><input class="text-input" id="termCanonical" maxlength="60" required placeholder="例如：TypeScript" autocomplete="off"><label class="field-label" for="termAliases">容易听错的说法</label><input class="text-input" id="termAliases" maxlength="180" required placeholder="例如：type script，泰普斯克里普特" autocomplete="off" aria-describedby="termHint termError"><p class="field-hint" id="termHint">多种说法用逗号分隔。原型会在预置结果中替换这些说法。</p><p class="form-error" id="termError" role="alert"></p><div class="dialog-actions"><button class="button secondary" type="button" data-close>取消</button><button class="button primary" type="submit">保存词条<svg class="icon"><use href="#i-check"/></svg></button></div></form></dialog>
+<dialog id="detailDialog" class="dialog wide-dialog"><div class="dialog-header"><span class="section-number" id="detailMeta">历史记录</span><button class="icon-button" data-close aria-label="关闭记录详情"><svg class="icon"><use href="#i-x"/></svg></button></div><h2>再看一眼，那句话。</h2><div class="detail-block"><span class="field-label">你说的</span><p id="detailRaw"></p></div><div class="detail-block result-detail"><span class="field-label">整理之后</span><p id="detailResult"></p></div><div class="dialog-actions"><button class="button secondary" id="deleteRecord"><svg class="icon"><use href="#i-trash"/></svg>删除记录</button><button class="button primary" id="copyRecord"><svg class="icon"><use href="#i-copy"/></svg>复制结果</button></div></dialog>
+<dialog id="confirmDialog" class="dialog small-dialog"><div class="dialog-header"><span class="section-number">PLEASE CONFIRM</span><button class="icon-button" data-close aria-label="取消确认"><svg class="icon"><use href="#i-x"/></svg></button></div><h2 id="confirmTitle">确认清空？</h2><p id="confirmText"></p><div class="dialog-actions"><button class="button secondary" data-close autofocus>取消</button><button class="button danger" id="confirmAction">确认删除</button></div></dialog>
+<dialog id="copyDialog" class="dialog"><div class="dialog-header"><span class="section-number">COPY YOUR WORDS</span><button class="icon-button" data-close aria-label="关闭复制提示"><svg class="icon"><use href="#i-x"/></svg></button></div><h2>文字已经选好。</h2><p>浏览器未允许直接复制。请按 ⌘C 或使用系统复制操作。</p><textarea id="copyFallback" rows="6" readonly aria-label="待复制的文字"></textarea><button class="button secondary full-width" data-close>完成</button></dialog>
+</body>
+</html>

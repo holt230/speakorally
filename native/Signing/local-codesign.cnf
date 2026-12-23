@@ -1,0 +1,14 @@
+[ req ]
+prompt = no
+distinguished_name = subject
+x509_extensions = codesign
+
+[ subject ]
+CN = SpeakOrally Local Development
+O = SpeakOrally Development
+
+[ codesign ]
+basicConstraints = critical,CA:FALSE
+keyUsage = critical,digitalSignature
+extendedKeyUsage = critical,codeSigning
+subjectKeyIdentifier = hash
